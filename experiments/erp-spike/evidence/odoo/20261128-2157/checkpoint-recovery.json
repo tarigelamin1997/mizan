@@ -1,0 +1,19 @@
+﻿{
+  "candidate": "odoo",
+  "watermark": "2026-11-28 19:05:45",
+  "checkpoint_offset": 1,
+  "resumed_rows": [
+    {
+      "id": 5,
+      "client_order_ref": "EXP-L01-001-CANCEL",
+      "state": "cancel",
+      "write_date": "2026-11-28 19:05:45"
+    }
+  ],
+  "recovered_ids": [
+    4,
+    5
+  ],
+  "replay_matched": true,
+  "scope": "stable filtered query with no writes between reader processes"
+}

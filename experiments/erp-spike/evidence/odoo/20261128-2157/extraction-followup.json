@@ -1,0 +1,301 @@
+﻿{
+  "source": "Odoo mizan_spike XML-RPC",
+  "page_size": 1,
+  "extracts": {
+    "sale.order": {
+      "expected_count": 3,
+      "records": [
+        {
+          "id": 1,
+          "client_order_ref": "EXP-L01-001-O2C",
+          "state": "sale",
+          "order_line": [
+            1
+          ],
+          "picking_ids": [
+            1
+          ],
+          "invoice_ids": [
+            1
+          ],
+          "write_date": "2026-11-28 19:05:42"
+        },
+        {
+          "id": 4,
+          "client_order_ref": "EXP-L01-001-NEW",
+          "state": "draft",
+          "order_line": [
+            4
+          ],
+          "picking_ids": [],
+          "invoice_ids": [],
+          "write_date": "2026-11-28 19:05:45"
+        },
+        {
+          "id": 5,
+          "client_order_ref": "EXP-L01-001-CANCEL",
+          "state": "cancel",
+          "order_line": [
+            5
+          ],
+          "picking_ids": [],
+          "invoice_ids": [],
+          "write_date": "2026-11-28 19:05:45"
+        }
+      ]
+    },
+    "sale.order.line": {
+      "expected_count": 3,
+      "records": [
+        {
+          "id": 1,
+          "order_id": [
+            1,
+            "S00001"
+          ],
+          "product_id": [
+            1,
+            "[EXP-L01-001-ITEM] Synthetic Item"
+          ],
+          "product_uom_qty": 10.0,
+          "write_date": "2026-11-28 19:05:44"
+        },
+        {
+          "id": 4,
+          "order_id": [
+            4,
+            "S00004"
+          ],
+          "product_id": [
+            1,
+            "[EXP-L01-001-ITEM] Synthetic Item"
+          ],
+          "product_uom_qty": 10.0,
+          "write_date": "2026-11-28 19:05:45"
+        },
+        {
+          "id": 5,
+          "order_id": [
+            5,
+            "S00005"
+          ],
+          "product_id": [
+            1,
+            "[EXP-L01-001-ITEM] Synthetic Item"
+          ],
+          "product_uom_qty": 10.0,
+          "write_date": "2026-11-28 19:05:45"
+        }
+      ]
+    },
+    "product.product": {
+      "expected_count": 1,
+      "records": [
+        {
+          "id": 1,
+          "default_code": "EXP-L01-001-ITEM",
+          "display_name": "[EXP-L01-001-ITEM] Synthetic Item",
+          "write_date": "2026-11-28 19:05:42"
+        }
+      ]
+    },
+    "stock.picking": {
+      "expected_count": 1,
+      "records": [
+        {
+          "id": 1,
+          "sale_id": [
+            1,
+            "S00001"
+          ],
+          "move_ids": [
+            2
+          ],
+          "state": "done",
+          "write_date": "2026-11-28 19:05:42"
+        }
+      ]
+    },
+    "stock.move": {
+      "expected_count": 2,
+      "records": [
+        {
+          "id": 1,
+          "product_id": [
+            1,
+            "[EXP-L01-001-ITEM] Synthetic Item"
+          ],
+          "picking_id": false,
+          "quantity": 100.0,
+          "state": "done",
+          "write_date": "2026-11-28 19:05:40"
+        },
+        {
+          "id": 2,
+          "product_id": [
+            1,
+            "[EXP-L01-001-ITEM] Synthetic Item"
+          ],
+          "picking_id": [
+            1,
+            "WH/OUT/00001"
+          ],
+          "quantity": 10.0,
+          "state": "done",
+          "write_date": "2026-11-28 19:05:42"
+        }
+      ]
+    },
+    "stock.quant": {
+      "expected_count": 3,
+      "records": [
+        {
+          "id": 1,
+          "product_id": [
+            1,
+            "[EXP-L01-001-ITEM] Synthetic Item"
+          ],
+          "location_id": [
+            5,
+            "WH/Stock"
+          ],
+          "quantity": 90.0,
+          "write_date": "2026-11-28 19:05:42"
+        },
+        {
+          "id": 2,
+          "product_id": [
+            1,
+            "[EXP-L01-001-ITEM] Synthetic Item"
+          ],
+          "location_id": [
+            11,
+            "Inventory adjustment"
+          ],
+          "quantity": -100.0,
+          "write_date": "2026-11-28 19:05:40"
+        },
+        {
+          "id": 3,
+          "product_id": [
+            1,
+            "[EXP-L01-001-ITEM] Synthetic Item"
+          ],
+          "location_id": [
+            2,
+            "Customers"
+          ],
+          "quantity": 10.0,
+          "write_date": "2026-11-28 19:05:42"
+        }
+      ]
+    },
+    "account.move": {
+      "expected_count": 2,
+      "records": [
+        {
+          "id": 1,
+          "move_type": "out_invoice",
+          "state": "posted",
+          "line_ids": [
+            1,
+            2
+          ],
+          "amount_total": 1000.0,
+          "write_date": "2026-11-28 19:05:44"
+        },
+        {
+          "id": 2,
+          "move_type": "entry",
+          "state": "posted",
+          "line_ids": [
+            3,
+            4
+          ],
+          "amount_total": 1000.0,
+          "write_date": "2026-11-28 19:05:44"
+        }
+      ]
+    },
+    "account.move.line": {
+      "expected_count": 4,
+      "records": [
+        {
+          "id": 1,
+          "move_id": [
+            1,
+            "INV/2026/00001 (EXP-L01-001-O2C)"
+          ],
+          "account_id": [
+            208,
+            "Sales Account"
+          ],
+          "debit": 0.0,
+          "credit": 1000.0,
+          "write_date": "2026-11-28 19:05:44"
+        },
+        {
+          "id": 2,
+          "move_id": [
+            1,
+            "INV/2026/00001 (EXP-L01-001-O2C)"
+          ],
+          "account_id": [
+            59,
+            "Accounts Receivable"
+          ],
+          "debit": 1000.0,
+          "credit": 0.0,
+          "write_date": "2026-11-28 19:05:44"
+        },
+        {
+          "id": 3,
+          "move_id": [
+            2,
+            "PBNK1/2026/00001 (INV/2026/00001)"
+          ],
+          "account_id": [
+            228,
+            "Outstanding Receipts"
+          ],
+          "debit": 1000.0,
+          "credit": 0.0,
+          "write_date": "2026-11-28 19:05:44"
+        },
+        {
+          "id": 4,
+          "move_id": [
+            2,
+            "PBNK1/2026/00001 (INV/2026/00001)"
+          ],
+          "account_id": [
+            59,
+            "Accounts Receivable"
+          ],
+          "debit": 0.0,
+          "credit": 1000.0,
+          "write_date": "2026-11-28 19:05:44"
+        }
+      ]
+    },
+    "account.payment": {
+      "expected_count": 1,
+      "records": [
+        {
+          "id": 1,
+          "partner_id": [
+            8,
+            "Synthetic Customer"
+          ],
+          "move_id": [
+            2,
+            "PBNK1/2026/00001 (INV/2026/00001)"
+          ],
+          "amount": 1000.0,
+          "state": "paid",
+          "write_date": "2026-11-28 19:05:44"
+        }
+      ]
+    }
+  }
+}

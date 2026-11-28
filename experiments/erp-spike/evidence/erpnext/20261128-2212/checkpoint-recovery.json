@@ -1,0 +1,19 @@
+﻿{
+  "candidate": "erpnext",
+  "watermark": "2026-11-29 00:53:42.641247",
+  "checkpoint_offset": 1,
+  "resumed_rows": [
+    {
+      "name": "SAL-ORD-2026-00004",
+      "po_no": "EXP-L01-001-CANCEL",
+      "docstatus": 2,
+      "modified": "2026-11-29 00:53:44.396747"
+    }
+  ],
+  "recovered_ids": [
+    "SAL-ORD-2026-00003",
+    "SAL-ORD-2026-00004"
+  ],
+  "replay_matched": true,
+  "scope": "stable filtered query with no writes between reader processes"
+}

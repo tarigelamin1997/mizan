@@ -1,0 +1,15 @@
+﻿{
+    "bootstrap_started":  "2026-11-28T22:12:51.4588516+03:00",
+    "pull_seconds":  403.4,
+    "startup_seconds":  252.4,
+    "frappe":  "16.61.0",
+    "erpnext":  "16.61.0",
+    "ping":  "pong",
+    "running_services":  9,
+    "upstream_compose":  "9d73378087d181d413e2543a52e687834249c6e6",
+    "image_bytes":  {
+                        "redis":  41919429,
+                        "erpnext":  7692944133,
+                        "mariadb":  454891182
+                    }
+}

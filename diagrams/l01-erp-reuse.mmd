@@ -1,12 +1,21 @@
 flowchart TD
-  B[Enterprise Blueprint] --> S[Scenario Orchestrator]
-  S -->|Synthetic writes| E[Isolated ERP instance]
-  S --> X[External source simulator]
-  E --> V[Baseline validation]
-  X --> V
-  V --> I[Controlled scenario variants]
-  I --> R[Consumer-facing sources]
-  I --> T[Isolated evaluation truth]
-  R --> C[L02 Read-only connector]
-  T --> Q[L15 Independent evaluation]
+  subgraph L01["L01 Enterprise Simulator — synthetic test boundary"]
+    B["L01.1 Enterprise Blueprint"] --> S["L01.2 Scenario Orchestrator"]
+    K["Versioned seed and controllable clock"] --> S
+    S --> A["L01.3 Odoo-specific ERP Adapter"]
+    A -->|Supported native workflows, synthetic writer| E["L01.4 Odoo Community 19 Transaction Engine"]
+    S --> X["L01.5 External Source Simulator"]
+    E --> V{"L01.6 Baseline Validator"}
+    X --> V
+    V -->|Failed mandatory check| D["Simulator defect report — release blocked"]
+    V -->|Verified| P["Verified clean baseline and controls"]
+    P --> I["L01.7 Scenario Injection Engine"]
+    I --> R["Verified consumer-facing variants"]
+    I --> T["L01.8 Isolated Ground Truth Registry"]
+  end
+  P -->|Clean controls| C["L02 Authorised read-only connector"]
+  R -->|Consumer-facing fixtures| C
+  C --> M["Mizan runtime"]
+  T -->|Private labels| Q["L15 Independent Evaluation"]
+  M -->|Findings| Q
 

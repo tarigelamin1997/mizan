@@ -20,8 +20,9 @@ flowchart TD
   M --> S
   R[L11 Agent Runtime] <--> V
   O[L16 Control and Observability] --> V
-  T[L01 Simulator] --> C
-  T --> E[L15 Evaluation]
+  T[L01 Enterprise Simulator] -->|Consumer-facing synthetic fixtures| C
+  T --> TR[L01.8 Isolated Ground Truth Registry]
+  TR -->|Private labels| E[L15 Independent Evaluation]
   F --> E
   A --> MEM
 

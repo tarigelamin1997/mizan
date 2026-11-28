@@ -1,6 +1,6 @@
 # EXP-L01-001 — results
 
-Status: both candidates ran sequentially, completed fresh-volume repeats and passed the scoped order-to-cash scenario. Selection remains open. [Protocol](ERP_SPIKE_PROTOCOL.md).
+Status: both candidates ran sequentially, completed fresh-volume repeats and passed the scoped order-to-cash scenario. The subsequent architecture review approved Odoo Community 19 for initial synthetic L01 use. [Protocol](ERP_SPIKE_PROTOCOL.md) · [ADR-L01-002](L01_ERP_FEASIBILITY.md#adr-l01-002--initial-erp-transaction-engine)
 
 ## Host preflight — 28 November 2026, 20:49 AST
 
@@ -114,5 +114,5 @@ Record versions, host, dates, scenario deviations, evidence paths, elapsed time 
 | Resources | 5 | Unknown | Unknown |
 | Total | 100 | Pending | Pending |
 
-Mandatory gates demonstrated in the scoped experiment include native order-to-cash, read-only retrieval, metadata access and reproducible startup. Broader isolation and licence acceptability are pending. Weighted totals and sensitivity profiles remain pending until comparable evidence is complete, including hands-on effort and review of the accounting deviation. No ERP was selected. Record alternatives, trade-offs and a reconsideration trigger in ADR-L01-002 after architecture review.
+The scoped experiment demonstrated native order-to-cash, read-only retrieval, metadata access and reproducible startup. The run closed without a selection or measured ratings. The later architecture review recorded subjective scores and chose Odoo for internal synthetic use. Broader isolation, commercial licensing, comparable hands-on effort and full accounting equivalence remain open. [Decision and sensitivity profiles](L01_ERP_FEASIBILITY.md#review-judgment-and-sensitivity)
 

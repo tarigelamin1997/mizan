@@ -16,6 +16,8 @@ Generate valid, reproducible baseline; run invariant checks; produce versioned s
 
 Split scenario templates and seeds into development and held-out sets. Evaluate without assuming every mismatch is a contradiction.
 
+The approved L01 registry records actual truth, discoverable truth and authorised evidence separately. L15 receives findings and labels independently, checks abstention when evidence is unavailable, and measures classification and resolution alongside precision, recall, faithfulness and routing by category, subtype and department. Use deterministic assertions where possible and rubrics or human judgment for ambiguity. [Registry and evaluation acceptance criteria](L01_LOGICAL_DESIGN.md#implementation-acceptance-criteria)
+
 ## Metrics
 Precision = confirmed true flags / all flags. Recall = found planted contradictions / all planted contradictions. Also evaluate evidence faithfulness, owner routing, abstention, exception handling, PII leakage, retrieval precision/recall, latency and cost per cycle. Record counts, dataset/model/prompt versions and failure examples. No performance claim until measured.
 

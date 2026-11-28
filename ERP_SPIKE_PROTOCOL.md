@@ -1,6 +1,6 @@
 # ERP feasibility spike — EXP-L01-001, v1.0
 
-Status: approved direction to experiment; results not yet measured. Candidates: Odoo Community and ERPNext. OFBiz excluded by decision (Java/learning overhead without demonstrated compensating benefit). This is an isolated feasibility spike, not production implementation. Timebox: 4–6 working hours, split fairly; record blockers rather than extending silently.
+Status: approved protocol. The isolated feasibility spike is complete. Candidates were Odoo Community and ERPNext. OFBiz was excluded due to Java and learning overhead without demonstrated compensating benefit. Timebox was 4–6 working hours, split fairly. [Measured results](ERP_SPIKE_RESULTS.md) · [Subsequent architecture decision](L01_ERP_FEASIBILITY.md)
 
 ## Hypothesis
 A native ERP can execute realistic transactions while Mizan's read-only connector extracts sufficient structure and facts. Assess both with identical logical business inputs, equivalent versions/modules and the same machine. Pin actual image versions and record host resources, setup time, configuration differences and test timestamps. Run sequentially to avoid resource competition. Synthetic test identities only.

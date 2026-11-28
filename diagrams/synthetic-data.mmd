@@ -1,13 +1,17 @@
 flowchart TD
-  A[Seed and business rules] --> B[Master data]
-  B --> C[Process events]
-  C --> D[Derived records and policies]
-  D --> E{Baseline valid}
-  E -->|No| C
-  E -->|Yes| F[Scenario injection]
-  F --> G[Enterprise test sources]
-  F --> H[Isolated ground truth]
-  G --> I[Mizan detection]
-  I --> J[Evaluation]
-  H --> J
+  A["Blueprint, seed and simulation clock"] --> B["Orchestrated master data and business activities"]
+  B --> C["Odoo native transactions via L01.3 adapter"]
+  B --> D["Independent reports, policies, hierarchy and configuration"]
+  C --> E{"L01.6 mandatory baseline checks pass"}
+  D --> E
+  E -->|No| K["Defect report and blocked release"]
+  E -->|Yes| L["Clean baseline and negative controls"]
+  L --> F["L01.7 versioned scenario injection"]
+  F --> G["Verified consumer variants"]
+  F --> H["L01.8 isolated registry — actual and discoverable truth"]
+  L -->|Clean control fixtures| I["L02 authorised extraction"]
+  G --> I
+  I --> N["Mizan findings"]
+  N --> J["L15 Independent Evaluation"]
+  H -->|Development and held-out labels| J
 

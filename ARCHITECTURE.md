@@ -16,7 +16,7 @@ Status: design proposal, no deployment yet.
 Prefer Delta Lake, Unity Catalog, managed pipelines/orchestration, governed metrics, retrieval and MLflow when suitable and available. Confirm entitlements and cost before selecting exact services. Keep provider-specific provisioning behind adapters. No requirement to deploy all services in the first slice.
 
 ## Integration contract
-Connector receives authorised scope; emits metadata inventory, source snapshot references, schema/version, provenance and classification. No arbitrary production writes. Simulator and eventual Odoo adapter share this contract. Source-specific transformations stay separate from domain semantics.
+L02 receives authorised scope and emits metadata inventory, snapshot references, schema/version, provenance and classification. L01's Odoo writer is a separate synthetic-only boundary. L02 reads authorised consumer-facing sources, and isolated truth flows to L15. Source-specific transformations stay separate from domain semantics. [Approved L01 design](L01_LOGICAL_DESIGN.md)
 
 ## First slice
 Small sales/finance/operations dataset and discount policy; approved model; two detectors; evidence and owner routing; one correction, one approved exception, one unresolved finding across two cycles.

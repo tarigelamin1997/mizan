@@ -36,3 +36,5 @@ Logical model; not a physical Databricks schema. Every record has stable source 
 - Compare metric definitions before comparing values: grain, period, currency, filters, recognition basis, source freshness.
 
 Business dictionaries and schema mapping are versioned. Physical layout to be decided after confirming Databricks environment.
+
+L01's vendor-independent blueprint and deterministic baseline validation use the logical entities and invariants above. Native Odoo schemas stay behind the synthetic writer and the authorised L02 read boundary. Evaluation labels belong to the isolated L01.8 registry. [L01 responsibilities](L01_LOGICAL_DESIGN.md#approved-responsibilities)

@@ -14,7 +14,7 @@ Mizan plugs into existing enterprise systems and builds an evolving, governed un
 - Reuse agent infrastructure for future applications.
 
 ## Decisions
-Databricks-first, not Databricks-locked; retain portable connector and business contracts. Synthetic ERP first, Odoo later. No autonomous production writes or full ERP replacement. Notion holds transferable context, not implementation code.
+Prefer Databricks and retain portable connector and business contracts. The approved synthetic L01 design uses Odoo Community 19 for native transactions. Production source access stays behind L02. No autonomous production writes or full ERP replacement. Notion holds transferable design context. [L01 logical design](L01_LOGICAL_DESIGN.md)
 
 ## First vertical slice
 A clean seeded enterprise → injected discrepancies → discovery → reviewed governance → governed products → evidence-backed detection → owner decision → second-cycle verification → measured evaluation.

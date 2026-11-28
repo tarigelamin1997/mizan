@@ -1,0 +1,27 @@
+flowchart TD
+  subgraph Onboarding
+    C[L02 Connectors] --> D[L03 Discovery]
+    D --> M[L04 Enterprise Model]
+    M --> G[L05 Governance]
+    G --> A[L17 Approval]
+    A --> P[L06 Provisioning]
+  end
+  subgraph Intelligence
+    DP[L07 Data Products] --> S[L08 Semantics]
+    S --> X[L09 Context]
+    X --> V[L10 Consistency]
+    V --> F[L12 Findings]
+    F --> N[L14 Notifications]
+    F --> MEM[L13 Memory]
+    MEM --> X
+  end
+  C --> DP
+  P --> DP
+  M --> S
+  R[L11 Agent Runtime] <--> V
+  O[L16 Control and Observability] --> V
+  T[L01 Simulator] --> C
+  T --> E[L15 Evaluation]
+  F --> E
+  A --> MEM
+

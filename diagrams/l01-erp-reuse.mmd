@@ -1,0 +1,12 @@
+flowchart TD
+  B[Enterprise Blueprint] --> S[Scenario Orchestrator]
+  S -->|Synthetic writes| E[Isolated ERP instance]
+  S --> X[External source simulator]
+  E --> V[Baseline validation]
+  X --> V
+  V --> I[Controlled scenario variants]
+  I --> R[Consumer-facing sources]
+  I --> T[Isolated evaluation truth]
+  R --> C[L02 Read-only connector]
+  T --> Q[L15 Independent evaluation]
+

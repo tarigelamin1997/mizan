@@ -1,0 +1,13 @@
+flowchart TD
+  A[Seed and business rules] --> B[Master data]
+  B --> C[Process events]
+  C --> D[Derived records and policies]
+  D --> E{Baseline valid}
+  E -->|No| C
+  E -->|Yes| F[Scenario injection]
+  F --> G[Enterprise test sources]
+  F --> H[Isolated ground truth]
+  G --> I[Mizan detection]
+  I --> J[Evaluation]
+  H --> J
+

@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant Run as Cycle Control
+  participant Context as Context Engine
+  participant Detect as Consistency Engine
+  participant Registry as Findings Registry
+  actor Owner as Domain owner
+  Run->>Context: Task and snapshot scope
+  Context->>Detect: Authorised evidence bundle
+  Detect->>Registry: Validated observations
+  alt Complete comparable evidence
+    Registry->>Owner: Route finding through notification engine
+    Owner->>Registry: Submit decision for approval
+    Note over Registry,Owner: Approved decisions recorded in organisational memory
+  else Incomplete evidence
+    Registry-->>Run: Mark check inconclusive
+  end
+  Run->>Context: Next cycle with current facts and valid decisions
+  Context->>Detect: Fresh evidence
+  Detect->>Registry: Independent revalidation
+

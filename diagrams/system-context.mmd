@@ -1,0 +1,11 @@
+flowchart TD
+  ERP[ERP and databases] --> C[Connector layer]
+  DOC[Policies and hierarchy] --> C
+  C --> D[Databricks governed data products]
+  D --> S[Semantic and context engine]
+  S --> V[Consistency engine]
+  V --> F[Findings and evidence]
+  F --> O[Accountable owners]
+  O --> M[Approved decision memory]
+  M --> S
+

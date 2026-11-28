@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> Open: evidence-backed finding
+  Open --> Open: mismatch persists
+  Open --> KnownException: approved scoped decision
+  Open --> Resolved: independent recheck passes
+  KnownException --> Open: expiry or scope change
+  KnownException --> Resolved: recheck passes
+  Resolved --> Open: mismatch recurs
+

@@ -1,0 +1,19 @@
+sequenceDiagram
+  actor Owner as Enterprise owner
+  participant Discovery as Connectors and Discovery
+  participant Model as Enterprise Model and Governance
+  participant Review as Approval Workflow
+  participant Platform as Provisioning and Data Products
+  Owner->>Discovery: Authorise scoped access
+  Discovery->>Model: Inventory and candidate mappings
+  Model->>Review: Draft model and governance plan
+  Review->>Owner: Request scoped approval
+  alt Approved
+    Owner->>Review: Confirm exact plan version
+    Review->>Platform: Approved deployment plan
+    Platform-->>Model: Deployment receipt and product contracts
+  else Changes required
+    Owner->>Review: Reject or request revision
+    Review-->>Model: Review feedback
+  end
+

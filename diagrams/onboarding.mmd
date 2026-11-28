@@ -1,0 +1,10 @@
+flowchart TD
+  A[Authorised source access] --> B[Metadata discovery]
+  B --> C[Draft domains and semantics]
+  C --> D{Owner approval}
+  D -->|Revise| C
+  D -->|Approve| E[Provision governed resources]
+  E --> F[Publish data products]
+  F --> G[Continuous refinement]
+  G --> C
+

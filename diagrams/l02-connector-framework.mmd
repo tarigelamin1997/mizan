@@ -1,0 +1,23 @@
+flowchart TD
+  O["Customer / source owner"] -->|Explicit registration and authorisation| R
+  S["Odoo API and independent files"]
+  subgraph L02["L02 Connector Framework — logical responsibilities"]
+    R["L02.1 Source Registry"] --> A["L02.2 Connection and Access Management"]
+    A -->|Authorised read-only scope| P["L02.3 Source-specific Adapters"]
+    P --> M["L02.4 Metadata Extraction"]
+    P --> D["L02.5 Data Extraction"]
+    M -->|Metadata first| D
+    M --> G["Governed persistence"]
+    D --> G
+    G -->|Verified commit| K["L02.7 Checkpoint Management"]
+    K -->|Durable resume and reconciliation state| D
+    G --> Q["L02.6 Source Qualification"]
+    Q -->|Restricted investigation access| H["Quarantined data"]
+    Q -->|Status and reasons| I["L02.8 Versioned Source Inventory"]
+    G -->|Observed assets and coverage| I
+  end
+  S -->|Authorised source evidence| P
+  I -->|Observations and scope| L03["L03 Discovery"]
+  I -->|Coverage and material changes| L05["L05 Governance"]
+  L03 -->|Proposed interpretations| V["Authorised review"]
+  V -->|Approved business knowledge| L04["L04 Enterprise Context Model"]

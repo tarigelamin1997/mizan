@@ -19,4 +19,4 @@ Before advancing to the next logical component, complete all of the following. T
 
 If any step is blocked, record the blocker and pause before advancing. Completing this documentation gate does not authorise application implementation.
 
-The approved L01 scope, acceptance criteria and ERP decisions are indexed in [LOGICAL_ARCHITECTURE.md](LOGICAL_ARCHITECTURE.md). See the roadmap for the verified stage-exit status.
+The approved L01 and L02 designs, decisions, acceptance criteria and diagrams are indexed in [LOGICAL_ARCHITECTURE.md](LOGICAL_ARCHITECTURE.md). See the roadmap for verified stage-exit status.

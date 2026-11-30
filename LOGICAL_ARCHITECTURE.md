@@ -1,5 +1,5 @@
 # Mizan logical architecture — v0.1
-Status: G1 architectural review. The [L01 logical design](L01_LOGICAL_DESIGN.md) was approved on 29 November 2026. Remaining component decomposition is proposed. Application implementation and physical deployment remain gated. Builds on [vision](VISION.md) and [architecture](ARCHITECTURE.md).
+Status: G1 architectural review. The [L01 logical design](L01_LOGICAL_DESIGN.md) was approved on 29 November 2026 and the [L02 logical design](L02_LOGICAL_DESIGN.md) on 30 November 2026. Remaining component decomposition is proposed. Application implementation and physical deployment remain gated. Builds on [vision](VISION.md) and [architecture](ARCHITECTURE.md).
 
 ## Method
 Apply TOGAF-inspired business, data, application and technology viewpoints; use C4-style context/container boundaries and focused logical component/sequence views. Logical capabilities are not microservices. The physical deployment and exact managed services remain undecided.
@@ -13,7 +13,7 @@ Value streams: onboard enterprise; publish governed data products; monitor cross
 | ID | Component | Owns | Input → output | Failure behaviour | Build/reuse hypothesis |
 |---|---|---|---|---|---|
 | L01 | [Enterprise Simulator](L01_LOGICAL_DESIGN.md) | Synthetic baseline, scenario variants and isolated truth | Blueprint, seed and clock → authorised source fixtures and separate evaluation truth | Block release and report baseline defects | Scenario orchestration and validation, with native Odoo Community 19 transactions |
-| L02 | Connector Framework | Source access, extraction, metadata | Approved scope → inventory and versioned snapshots | Report partial/unavailable source; no silent success | Adapter + managed ingestion |
+| L02 | [Connector Framework](L02_LOGICAL_DESIGN.md) | Source registration, scoped access, observation, extraction, qualification, checkpoints and inventory | Approved scope → governed snapshots and versioned inventory with coverage | Retain prior checkpoint on persistence failure and expose unavailable or restricted coverage | Specialised Odoo and file adapters, with managed capabilities subject to G4 verification |
 | L03 | Discovery Engine | Candidate entities, domains and mappings | Inventory → discovery report | Mark unresolved or low-confidence mappings | Build using metadata services |
 | L04 | Enterprise Context Model | Approved organisation model, relationships and provenance | Reviewed discovery → versioned context model | Keep last approved version | Build logical model on governed storage |
 | L05 | Governance Engine | Proposed policy, ownership and resource plan | Context model + existing policy → change plan | Block conflicts, escalate | Build planning; reuse governance enforcement |
@@ -32,6 +32,7 @@ Value streams: onboard enterprise; publish governed data products; monitor cross
 
 ## Responsibility boundaries
 - L01 is synthetic test infrastructure. Only consumer-facing fixtures feed the authorised L02 reader. The isolated truth registry feeds independent L15 evaluation and has no runtime access path.
+- L02 owns technical observations, qualification for intended use and coverage. L03 proposes interpretation, L05 consumes inventory for governance, and L04 retains approved business knowledge.
 - L03 discovers candidates; L04 holds only approved model versions. It is not the task context assembler (L09).
 - L05 proposes governance; L17 records approval; L06 applies approved changes. Neither agent nor detector can grant access. Platform-native enforcement remains authoritative.
 - L07 owns dataset contracts and quality; L08 owns meaning and metric comparability; L09 owns retrieval and evidence selection.
@@ -42,7 +43,8 @@ Value streams: onboard enterprise; publish governed data products; monitor cross
 All contracts carry tenant, version, provenance and correlation IDs as applicable. Sensitive payloads use references and access checks.
 | Artifact | Producer | Primary consumer | Minimum content |
 |---|---|---|---|
-| Source inventory/snapshot | L02 | L03/L07 | Scope, schema, source IDs, timestamps, completeness |
+| Versioned source inventory | L02 | L03/L05 | Observed structure, identifiers, declared relationships, scope, coverage, freshness, qualification and provenance |
+| Governed source snapshot | L02 | L07 | Source values or references, schema, timestamps, completeness, scope and provenance |
 | Discovery report | L03 | L04/L17 | Candidates, mapping confidence, unknowns, evidence |
 | Enterprise model | L04 | L05/L08/L09 | Domain, hierarchy, entities, owners, relationships, approval version |
 | Governance change plan | L05 | L17/L06 | Desired changes, existing-state diff, risk, dependencies |
@@ -71,5 +73,10 @@ Use current ChatGPT/Codex workspace for architectural discussion and Notion for 
 
 Diagrams: [logical capabilities](diagrams/logical-components.mmd), [onboarding sequence](diagrams/onboarding-sequence.mmd), [consistency cycle](diagrams/consistency-sequence.mmd).
 
-L01 references: [approved design and proposed acceptance criteria](L01_LOGICAL_DESIGN.md), [ERP decisions](L01_ERP_FEASIBILITY.md), [logical flow](diagrams/l01-erp-reuse.mmd) and [fixture and evaluation flow](diagrams/synthetic-data.mmd). Complete the [mandatory Lxx documentation stage-exit gate](AGENTS.md#mandatory-lxx-documentation-stage-exit-gate) before advancing to L02.
+| Component | Specification and decisions | Editable diagrams |
+| --- | --- | --- |
+| L01 | [Approved design and proposed acceptance criteria](L01_LOGICAL_DESIGN.md), [ERP decisions](L01_ERP_FEASIBILITY.md) | [Logical flow](diagrams/l01-erp-reuse.mmd), [Fixture and evaluation flow](diagrams/synthetic-data.mmd) |
+| L02 | [Approved design, alternatives and proposed acceptance criteria](L02_LOGICAL_DESIGN.md) | [Logical flow](diagrams/l02-connector-framework.mmd), [Extraction and recovery](diagrams/l02-extraction-sequence.mmd) |
+
+Before advancing to L03, complete the [mandatory Lxx documentation stage-exit gate](AGENTS.md#mandatory-lxx-documentation-stage-exit-gate) and record verification in the [architecture roadmap](https://app.notion.com/p/426b71eeacba81d9865ef3729eff077b).
 

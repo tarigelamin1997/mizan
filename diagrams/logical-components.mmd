@@ -1,6 +1,7 @@
 flowchart TD
   subgraph Onboarding
-    C[L02 Connectors] --> D[L03 Discovery]
+    C[L02 Connector Framework] -->|Versioned observed inventory| D[L03 Discovery]
+    C -->|Inventory coverage and qualification| G[L05 Governance]
     D --> M[L04 Enterprise Model]
     M --> G[L05 Governance]
     G --> A[L17 Approval]
@@ -15,7 +16,7 @@ flowchart TD
     F --> MEM[L13 Memory]
     MEM --> X
   end
-  C --> DP
+  C -->|Governed snapshots| DP
   P --> DP
   M --> S
   R[L11 Agent Runtime] <--> V

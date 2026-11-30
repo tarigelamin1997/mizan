@@ -1,0 +1,38 @@
+sequenceDiagram
+  actor Owner as Customer / source owner
+  participant Access as L02.1–L02.2 Registry and Access
+  participant Adapter as L02.3–L02.5 Observation and Extraction
+  participant Source as Odoo or file source
+  participant Store as Governed Persistence
+  participant Checkpoint as L02.7 Checkpoint Management
+  participant Qualify as L02.6 Source Qualification
+  participant Inventory as L02.8 Versioned Source Inventory
+  participant Review as L03 Discovery / L05 Governance
+  Owner->>Access: Register source and authorise scope
+  Access->>Access: Verify current scope and integration identity
+  alt Scope unavailable, restricted or revoked
+    Access->>Inventory: Record access change and affected coverage
+    Inventory->>Review: Publish coverage change without claiming deletion
+  else Authorised dataset run
+    Access->>Adapter: Supply authorised read-only scope
+    Adapter->>Checkpoint: Read durable progress and prevent overlap
+    Adapter->>Source: Observe metadata first within scope
+    Source-->>Adapter: Metadata and visibility
+    Adapter->>Source: Read initial snapshot or scheduled increment
+    Source-->>Adapter: Source values and coverage
+    opt Periodic reconciliation
+      Adapter->>Adapter: Infer deletion only from comparable authorised coverage
+    end
+    Adapter->>Store: Persist source observations and provenance
+    alt Persistence verified
+      Store-->>Checkpoint: Confirm snapshot reference
+      Checkpoint->>Checkpoint: Advance durable progress
+      Store->>Inventory: Record observed assets and coverage
+      Store->>Qualify: Assess dataset for intended purpose
+      Qualify->>Inventory: Record eligibility, evidence and reasons
+      Inventory->>Review: Publish observations and material changes
+    else Persistence failed
+      Store-->>Checkpoint: Report persistence failure
+      Checkpoint->>Checkpoint: Retain prior durable progress for retry
+    end
+  end
